@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "485424968452",
+    "project_id": "spothome-d74ba",
+    "storage_bucket": "spothome-d74ba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:485424968452:android:391c1604e8971c0d975651",
+        "android_client_info": {
+          "package_name": "com.spothome"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBg7_WxAyHvA7GDr9IyfturHmcJDE91eZc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

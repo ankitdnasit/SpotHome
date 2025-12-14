@@ -1,97 +1,342 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# SpotHome - Real Estate Platform
 
-# Getting Started
+A production-ready, highly-performant React Native application for real estate listings and lead generation, built with professional developer standards, clean architecture, and modern best practices.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🏗️ Architecture
 
-## Step 1: Start Metro
+### Atom Architecture (Feature-Based Modular Structure)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```
+src/
+  app/
+    store.ts              # Redux store configuration
+    hooks.ts              # Typed Redux hooks
+    navigation/           # Navigation setup
+  modules/
+    auth/                 # Authentication module
+    home/                 # Home feed module
+    listings/             # Property listings module
+    builder/              # Builder projects module
+    broker/               # Broker dashboard module
+    leads/                # Lead management module
+    payments/             # Payments & IAP module
+    notifications/        # Push notifications module
+    profile/              # User profile module
+  shared/
+    components/           # Reusable UI components
+    hooks/                # Shared React hooks
+    utils/                # Utility functions
+    services/             # Firebase services
+    constants/            # App constants
+    theme/                # Theming system
+    types/                # TypeScript types
 ```
 
-## Step 2: Build and run your app
+## 🚀 Tech Stack
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Mobile App
+- **React Native CLI** (No Expo)
+- **TypeScript** (strict mode)
+- **React Navigation v6**
+- **Redux Toolkit + RTK Query**
+- **React Native IAP**
+- **React Native Maps**
+- **React Native Image Picker**
+- **React Native Reanimated**
+- **React Native Async Storage**
+- **React Native Device Info**
 
-### Android
+### Backend
+- **Firebase Firestore** - Database
+- **Firebase Auth** - Phone OTP Authentication
+- **Firebase Storage** - Image/File storage
+- **Firebase Cloud Messaging** - Push notifications
+- **Firebase Cloud Functions** - Serverless backend
+- **Firebase Admin SDK** - Admin operations
 
-```sh
-# Using npm
-npm run android
+## 📦 Installation
 
-# OR using Yarn
-yarn android
+### Prerequisites
+- Node.js >= 20
+- React Native CLI
+- iOS: Xcode 14+
+- Android: Android Studio with Android SDK
+
+### Setup
+
+1. **Clone the repository**
+```bash
+git clone <repository-url>
+cd SpotHome
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+2. **Install dependencies**
+```bash
+npm install
+# or
+yarn install
 ```
 
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
+3. **iOS Setup**
+```bash
+cd ios
+pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+4. **Configure Firebase**
+   - Create a Firebase project
+   - Download `google-services.json` (Android) and `GoogleService-Info.plist` (iOS)
+   - Place them in the appropriate directories
+   - Update Firebase configuration in `src/shared/services/firebase.ts`
 
-```sh
-# Using npm
+5. **Configure Environment Variables**
+   - Create `.env` file (see `.env.example`)
+   - Add your Firebase configuration
+
+6. **Run the app**
+```bash
+# iOS
 npm run ios
 
-# OR using Yarn
-yarn ios
+# Android
+npm run android
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🔥 Firebase Setup
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### 1. Create Firebase Project
+1. Go to [Firebase Console](https://console.firebase.google.com/)
+2. Create a new project
+3. Enable Authentication (Phone)
+4. Create Firestore database
+5. Enable Storage
+6. Enable Cloud Messaging
 
-## Step 3: Modify your app
+### 2. Deploy Cloud Functions
+```bash
+cd functions
+npm install
+npm run deploy
+```
 
-Now that you have successfully run the app, let's make changes!
+### 3. Deploy Firestore Rules
+```bash
+firebase deploy --only firestore:rules
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### 4. Deploy Firestore Indexes
+```bash
+firebase deploy --only firestore:indexes
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 📱 Features
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Authentication
+- ✅ Phone OTP Login
+- ✅ Role Selection (Owner, Broker, Builder, Tenant)
+- ✅ Secure Session Management
+- ✅ Token Refresh
 
-## Congratulations! :tada:
+### Property Listings
+- ✅ Add/Edit Property Listings
+- ✅ Property Details View
+- ✅ My Listings Management
+- ✅ Image Upload to Firebase Storage
+- ✅ Property Search & Filters
+- ✅ Infinite Scroll with Pagination
+- ✅ Boost Listings (IAP)
 
-You've successfully run and modified your React Native App. :partying_face:
+### Builder Projects
+- ✅ Add/Edit Builder Projects
+- ✅ Project Details
+- ✅ Builder Dashboard
+- ✅ Featured Projects
 
-### Now what?
+### Lead Management
+- ✅ Lead Scoring System (0-100)
+- ✅ Lead Distribution Algorithm
+- ✅ Lead Status Tracking
+- ✅ Lead Categories (Hot, Warm, Cold)
+- ✅ Lead Follow-up System
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### In-App Purchases
+- ✅ Boost Plans (Basic, Super, Ultra)
+- ✅ Subscription Plans (Pro, Premium)
+- ✅ Lead Packs (10, 50, 100 leads)
+- ✅ Receipt Validation
 
-# Troubleshooting
+### Notifications
+- ✅ Push Notifications (FCM)
+- ✅ Background & Foreground Handlers
+- ✅ Notification Click Actions
+- ✅ Notification History
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Performance Optimizations
+- ✅ FlatList with `getItemLayout` and `removeClippedSubviews`
+- ✅ Image Caching & Lazy Loading
+- ✅ Debounced Search
+- ✅ Memoized Components (React.memo, useCallback, useMemo)
+- ✅ RTK Query Caching & Invalidation
+- ✅ Offline Support (AsyncStorage + Cache)
+- ✅ Optimized Firestore Queries
 
-# Learn More
+## 🎨 UI/UX Features
 
-To learn more about React Native, take a look at the following resources:
+- ✅ Dark Mode Support
+- ✅ Dynamic Theming
+- ✅ Custom Toast System
+- ✅ Custom Modal System
+- ✅ Skeleton Loaders
+- ✅ Empty States
+- ✅ Error Boundaries
+- ✅ Pull-to-Refresh
+- ✅ Infinite Scroll
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 🔐 Security
+
+- ✅ Firestore Security Rules
+- ✅ Authentication Required for Sensitive Operations
+- ✅ Role-Based Access Control
+- ✅ Secure Payment Processing
+- ✅ Input Validation
+
+## 📊 Lead Scoring Model
+
+The lead scoring system calculates a score from 0-100 based on:
+
+- **Phone Validity** (20 points): Valid Indian phone number
+- **Budget Match** (15 points): Budget aligns with property price
+- **Location Match** (15 points): Preferred location matches
+- **Intent Score** (20 points): User engagement indicators
+- **Engagement Score** (10 points): App usage patterns
+- **Behaviour Score** (10 points): User behavior analysis
+
+**Categories:**
+- **Hot**: Score >= 60
+- **Warm**: Score >= 40
+- **Cold**: Score < 40
+
+## 💰 Pricing
+
+### Boost Plans
+- **Basic**: ₹79 (7 days)
+- **Super**: ₹149 (15 days)
+- **Ultra**: ₹299 (30 days)
+
+### Subscriptions
+- **Pro**: ₹299/month
+- **Premium**: ₹999/month
+
+### Lead Packs
+- **10 leads**: ₹199
+- **50 leads**: ₹599
+- **100 leads**: ₹999
+
+## 🧪 Testing
+
+```bash
+npm test
+```
+
+## 📝 Scripts
+
+```bash
+# Start Metro bundler
+npm start
+
+# Run on iOS
+npm run ios
+
+# Run on Android
+npm run android
+
+# Lint code
+npm run lint
+
+# Type check
+npm run type-check
+```
+
+## 🏗️ Project Structure
+
+Each module follows the Atom architecture pattern:
+
+```
+module/
+  api/           # RTK Query API slices
+  screens/       # Screen components
+  components/    # Module-specific components
+  hooks/         # Module-specific hooks
+  slice/         # Redux slices (if needed)
+  types/         # TypeScript types
+  utils/         # Module utilities
+```
+
+## 🔧 Configuration
+
+### Firebase Configuration
+Update `src/shared/services/firebase.ts` with your Firebase config.
+
+### IAP Product IDs
+Update product IDs in `src/modules/payments/services/iapService.ts` to match your App Store Connect / Play Console SKUs.
+
+## 📄 License
+
+This project is proprietary software.
+
+## 👥 Team
+
+Built with ❤️ by the SpotHome team
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **Metro bundler cache issues**
+```bash
+npm start -- --reset-cache
+```
+
+2. **iOS build issues**
+```bash
+cd ios
+pod deintegrate
+pod install
+cd ..
+```
+
+3. **Android build issues**
+```bash
+cd android
+./gradlew clean
+cd ..
+```
+
+## 📚 Documentation
+
+- [React Native Docs](https://reactnative.dev/)
+- [React Navigation](https://reactnavigation.org/)
+- [Redux Toolkit](https://redux-toolkit.js.org/)
+- [Firebase Docs](https://firebase.google.com/docs)
+
+## 🚀 Deployment
+
+### iOS
+1. Update version in `ios/SpotHome/Info.plist`
+2. Archive in Xcode
+3. Upload to App Store Connect
+
+### Android
+1. Update version in `android/app/build.gradle`
+2. Generate signed APK/AAB
+3. Upload to Google Play Console
+
+---
+
+**Note**: This is a production-ready application. Make sure to:
+- Configure all Firebase services
+- Set up IAP products in App Store Connect / Play Console
+- Configure deep linking
+- Set up analytics
+- Test thoroughly before production release

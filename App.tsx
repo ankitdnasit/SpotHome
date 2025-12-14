@@ -1,45 +1,51 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useEffect } from 'react'
+import { StatusBar, useColorScheme } from 'react-native'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { Provider } from 'react-redux'
+import { ErrorBoundary } from './src/shared/components/ErrorBoundary'
+import RootNavigation from './src/app/navigation'
+import { store } from './src/app/store'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { notificationHandler } from './src/modules/notifications/services/notificationHandler'
+import { isSupabaseConfigured } from './src/shared/services/supabase'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+export default function App() {
+  const isDarkMode = useColorScheme() === 'dark'
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  useEffect(() => {
+    // Setup notification handlers (using mock handlers for now since Supabase doesn't have built-in messaging)
+    if (isSupabaseConfigured()) {
+      notificationHandler.setupForegroundHandler((remoteMessage) => {
+        console.log('Foreground notification received:', remoteMessage)
+      })
+
+      notificationHandler.setupBackgroundHandler((remoteMessage) => {
+        console.log('Background notification received:', remoteMessage)
+      })
+
+      notificationHandler.setupNotificationOpenedHandler((remoteMessage) => {
+        console.log('Notification opened:', remoteMessage)
+      })
+
+      // Mock notification permission request for Supabase
+      console.log('Notification system ready (Supabase)')
+    }
+
+    return () => {
+      notificationHandler.cleanup()
+    }
+  }, [])
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+    <ErrorBoundary>
+      <Provider store={store}>
+        <SafeAreaProvider>
+          <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+          <GestureHandlerRootView style={{ flex: 1 }}>
+            <RootNavigation />
+          </GestureHandlerRootView>
+        </SafeAreaProvider>
+      </Provider>
+    </ErrorBoundary>
+  )
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
